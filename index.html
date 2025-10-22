@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDoList</title>
+    <!-- Fontawesome -->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+     <!-- favicon -->
+     <link rel="shortcut icon" href="https://png.pngtree.com/png-vector/20250529/ourmid/pngtree-love-notes-a-pastel-to-do-list-png-image_16405007.png" type="image/x-icon">
+</head>
+<body>
+    <div class="row">
+         <div class="col">
+            <img src="https://png.pngtree.com/png-vector/20250529/ourmid/pngtree-love-notes-a-pastel-to-do-list-png-image_16405007.png" alt="">
+         </div>
+        <div class="col">
+           <h1>My ToDo List</h1>
+           <input id="ip" type="text">   
+           <button onclick="getTodo()">➕</button>
+           <ul id="todolist">
+
+           </ul>
+        </div>   
+    </div>
+    <script>
+        function getTodo(){
+            let data=document.getElementById("ip").value
+            console.log(data); //user data
+
+            li=document.createElement("li") //create a new list item
+            li.innerHTML=`
+            <i class="fa-solid fa-check" style="color: #703738;"></i>            
+            ${data}
+            <i onclick="getEdit(this)" class="fa-solid fa-pen" style="color: #703738;"></i>
+            <i onclick="delet(this)" class="fa-solid fa-trash" style="color: #703738;"></i>` 
+            document.getElementById("todolist").appendChild(li)  //append each value to the list
+
+        }
+        function getEdit(get){
+          //get the todo list item
+          console.log(get); //get the current edit button
+          console.log(get.parentNode); //parentNode of edit button
+          li=get.parentNode
+          console.log(li.textContent); //value in the parentNode
+          let oldText=li.textContent
+          console.log(oldText);
+           
+          let newText=prompt("Enter the Task",oldText);
+          console.log(newText);
+          if(newText){
+            console.log(li.childNodes[2]);
+            li.childNodes[2].textContent=newText
+          }   
+        //   else if(newTex<0){
+        //     console.log(oldText);
+        //   }
+        //   else{
+        //     li.childNodes[2].textContent=oldText
+        //   }       
+        }
+        function delet(dlt){
+           dl=dlt.parentNode
+           dl.remove()         
+        }
+    </script>
+    <style>
+        body{
+            background-color:rgb(135, 7, 7);
+        }
+        img{
+            height: 300px;
+            /* margin: 200px 300px; */
+        }
+        .row{
+            height: 400px;
+            width: 60%;
+            background-color: rgb(255, 255, 255);
+            display: flex;
+            align-items: center; 
+            justify-content: space-around;  
+            margin: 150px 300px;
+            border-radius: 10px;
+        }
+        h1{
+            color: #6d0406;
+            margin-left: 15px; 
+        }
+        input{
+            width: 200px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        button{
+            margin-left: 8px;
+            border-radius: 100%;
+            padding: 10px;
+            background-color: rgb(246, 173, 173);
+            border:2px solid rgb(246, 173, 173);
+            
+        } 
+        li{
+            list-style: none;
+            margin-right: 50px;
+            color: #703738;
+        }  
+        i{
+            margin-left: 10px;
+        } 
+    </style>
+</body>
+</html>
